@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>RG GAMER BOY FF — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./" aria-label="RG GAMER BOY FF home"><img class="brand-logo" src="https://i.supaimg.com/cc740f2b-876c-4dd7-bbf2-16d636413b82/85320e1a-9a75-4178-90bb-a7f01267a661.png" alt="RG logo"><span>RG GAMER BOY FF</span></a><span class="secure" aria-label="Selected country ping"><span class="dot" id="pingDot" data-state="idle"></span><span id="countryPing" aria-live="polite">Select country</span></span></header>
+<main class="shell">
+<section class="card">
+<div class="hero-logo-wrap"><img class="hero-logo" src="https://i.supaimg.com/cc740f2b-876c-4dd7-bbf2-16d636413b82/85320e1a-9a75-4178-90bb-a7f01267a661.png" alt="RG GAMER BOY FF logo"></div>
+<div class="eyebrow">OFFICIAL ACCOUNT ACCESS</div>
+<h1 id="welcomeTitle">Welcome</h1>
+<p class="subtitle" id="welcomeSubtitle">Choose how you want to continue.</p>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<section id="regionStage" class="region-stage" hidden aria-labelledby="regionTitle">
+  <div class="region-heading">
+    <div class="region-kicker">ACCOUNT SETUP</div>
+    <h2 id="regionTitle">Select Your Region</h2>
+    <p>Choose your region first, then select your country.</p>
+  </div>
+  <div id="regionChoices" class="region-choices" aria-label="Available regions"></div>
+  <div id="countryArea" class="country-area" hidden>
+    <div class="country-heading"><strong id="countryTitle">Select Country</strong><span id="countryCount"></span></div>
+    <div id="countryChoices" class="country-choices" aria-label="Available countries"></div>
+  </div>
+  <button id="regionContinueBtn" class="primary-btn region-continue" disabled>Continue</button>
+  <p class="region-hint">You can change your region and country later.</p>
+</section>
+<div id="loginStage" hidden>
+<button id="changeRegionBtn" class="change-region-btn" type="button">Change Region / Country</button>
+<div id="authOptions">
+<button id="googleBtn" class="auth-btn google-btn">
+<svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.93c-.58 2.96-2.25 5.48-4.73 7.18l7.62 5.9c4.45-4.11 7.16-10.16 7.16-17.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.9l-7.62-5.9c-2.11 1.41-4.81 2.25-8.28 2.25-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+<span>Continue with Google</span>
+</button>
+<div class="separator"><span>OR</span></div>
+<button id="guestBtn" class="auth-btn guest-btn"><span class="btn-symbol">◉</span><span>Continue as Guest</span></button>
+<div class="separator"><span>OR</span></div>
+<a class="auth-btn username-btn" href="https://rggamerboyff01.github.io/FREE-FIRE-PRIVATE-SERVER-2023/" target="_blank" rel="noopener"><span class="btn-symbol">♙</span><span>Continue with Username &amp; Password</span><span class="lock">↗</span></a>
+</div>
+<div id="signedIn" class="signed-in" hidden>
+<button id="continueBtn" class="primary-btn">Continue</button>
+<button id="deleteAccountBtn" class="delete-account-btn" hidden>Delete Account</button>
+<button id="guestLogoutBtn" class="logout-btn" hidden>Logout</button>
+</div>
+</div>
+<p class="fineprint">By continuing, you confirm that you have reviewed and accepted our policies.</p>
+</section>
+</main>
+<footer class="footer">
+<div class="footer-links"><a href="./privacy.html">Privacy Policy</a><span>·</span><a href="./terms.html">Terms of Service</a></div>
+<p>© <span id="year"></span> RG GAMER BOY FF</p>
+</footer>
+<div id="consentModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+<div class="modal-card">
+<div class="modal-icon">✓</div><h2 id="consentTitle">Before you continue</h2>
+<p>Please check our Privacy Policy and Terms of Service to understand how this website works and how account information is handled.</p>
+<div class="policy-links"><a href="./privacy.html" target="_blank" rel="noopener">Read Privacy Policy ↗</a><a href="./terms.html" target="_blank" rel="noopener">Read Terms of Service ↗</a></div>
+<label class="check-row"><input type="checkbox" id="acceptBox"><span>I have read and agree to the Privacy Policy and Terms of Service.</span></label>
+<button id="acceptBtn" class="primary-btn" disabled>Continue</button>
+<small class="modal-note">You must select the checkbox to use the sign-in options.</small>
+</div></div>
+<script type="module" src="./app.js"></script>
+<style id="rg-ai-chat-widget-styles">
+#rg-ai-chat-widget, #rg-ai-chat-widget *{box-sizing:border-box}
+#rg-ai-chat-widget{position:fixed;right:18px;bottom:18px;z-index:99999;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#eaf0ff}
+#rg-ai-chat-launcher{width:62px;height:62px;border:2px solid rgba(255,255,255,.8);border-radius:50%;padding:3px;background:#17243a;box-shadow:0 8px 28px rgba(0,0,0,.38);cursor:pointer;display:grid;place-items:center}
+#rg-ai-chat-launcher img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#rg-ai-chat-panel{display:none;position:absolute;right:0;bottom:76px;width:min(370px,calc(100vw - 28px));height:min(540px,calc(100dvh - 112px));min-height:340px;background:#101a2b;border:1px solid rgba(148,174,220,.3);border-radius:20px;box-shadow:0 18px 55px rgba(0,0,0,.48);overflow:hidden;flex-direction:column}
+#rg-ai-chat-panel.rg-open{display:flex}
+#rg-ai-chat-head{display:flex;align-items:center;gap:10px;padding:13px 14px;background:linear-gradient(135deg,#172a48,#111c30);border-bottom:1px solid rgba(148,174,220,.2)}
+#rg-ai-chat-head img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid #8ca9d8}
+#rg-ai-chat-heading{flex:1;min-width:0}
+#rg-ai-chat-heading strong{display:block;font-size:14px;line-height:1.3}
+#rg-ai-chat-heading small{display:block;color:#9eb1d0;font-size:11px;margin-top:3px}
+#rg-ai-chat-close{width:34px;height:34px;border:0;border-radius:10px;background:#263650;color:#fff;font-size:22px;cursor:pointer}
+#rg-ai-chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.rg-ai-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.rg-ai-msg.bot{align-self:flex-start;background:#1d2c43;color:#eaf0ff;border:1px solid rgba(150,177,220,.14);border-bottom-left-radius:5px}
+.rg-ai-msg.user{align-self:flex-end;background:#2563b8;color:#fff;border-bottom-right-radius:5px}
+.rg-ai-msg.error{background:#48242d;color:#ffdce1}
+#rg-ai-chat-status{min-height:18px;padding:0 14px 7px;color:#a9bad5;font-size:11px}
+#rg-ai-chat-form{display:flex;gap:8px;padding:11px;border-top:1px solid rgba(148,174,220,.2);background:#0c1524}
+#rg-ai-chat-input{flex:1;min-width:0;height:42px;border:1px solid #344762;border-radius:12px;background:#17243a;color:#fff;padding:0 12px;font:inherit;font-size:13px;outline:none}
+#rg-ai-chat-mic{height:42px;min-width:42px;border:1px solid #42618a;border-radius:11px;background:#1b304c;color:#fff;font-size:17px;cursor:pointer}#rg-ai-chat-mic.listening{background:#7f2635;border-color:#ff7187}#rg-ai-chat-mic:disabled{opacity:.5;cursor:not-allowed}
+#rg-ai-chat-input::placeholder{color:#91a2bc}
+#rg-ai-chat-input:focus{border-color:#70a7f5;box-shadow:0 0 0 2px rgba(80,145,235,.15)}
+#rg-ai-chat-send{height:42px;min-width:48px;border:0;border-radius:12px;background:#2876d1;color:#fff;font-weight:700;cursor:pointer;padding:0 13px}
+#rg-ai-chat-send:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:480px){#rg-ai-chat-widget{right:12px;bottom:12px}#rg-ai-chat-panel{position:fixed;right:10px;bottom:84px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 108px));min-height:300px}#rg-ai-chat-launcher{width:58px;height:58px}}
+
+.rg-ai-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.rg-ai-action{border:1px solid #405675;border-radius:9px;background:#16263d;color:#eaf0ff;padding:6px 9px;font-size:11px;cursor:pointer}
+.rg-ai-action:hover{background:#243b5b}
+.rg-ai-action[aria-pressed="true"]{background:#28588e;border-color:#78aef4}
+.rg-ai-action:disabled{opacity:.55;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){#rg-ai-chat-messages{scroll-behavior:auto}}
+</style>
+<div id="rg-ai-chat-widget">
+  <section id="rg-ai-chat-panel" role="dialog" aria-label="RG GAMER BOY FF AI Assistant" aria-modal="false">
+    <header id="rg-ai-chat-head">
+      <img src="https://i.supaimg.com/cc740f2b-876c-4dd7-bbf2-16d636413b82/42358242-d8eb-4606-a875-28e9b53a59ce.png" alt="Official Discord Staff">
+      <div id="rg-ai-chat-heading"><strong>RG GAMER BOY FF Assistant</strong><small>Website support · Online</small></div>
+      <button id="rg-ai-chat-close" type="button" aria-label="Close chat">×</button>
+    </header>
+    <div id="rg-ai-chat-messages" aria-live="polite">
+      <div class="rg-ai-msg bot">Hi! Ask me anything about RG GAMER BOY FF and its sign-in portal.</div>
+    </div>
+    <div id="rg-ai-chat-status" aria-live="polite"></div>
+    <form id="rg-ai-chat-form">
+      
+      <input id="rg-ai-chat-input" type="text" maxlength="2000" autocomplete="off" placeholder="Type in Hindi, English or Hinglish…" aria-label="Your message" required>
+      <button id="rg-ai-chat-mic" type="button" aria-label="Start voice input" title="Speak">🎙</button>
+      <button id="rg-ai-chat-send" type="submit">Send</button>
+    </form>
+  </section>
+  <button id="rg-ai-chat-launcher" type="button" aria-label="Open AI chat" aria-expanded="false">
+    <img src="https://i.supaimg.com/cc740f2b-876c-4dd7-bbf2-16d636413b82/42358242-d8eb-4606-a875-28e9b53a59ce.png" alt="">
+  </button>
+</div>
+<script id="rg-ai-chat-widget-script">
+(()=>{
+  const endpoint="https://rg-gamer-boy-ff-ai-assistant.rggamerboyff72.workers.dev/";
+  const panel=document.getElementById("rg-ai-chat-panel"),launcher=document.getElementById("rg-ai-chat-launcher"),close=document.getElementById("rg-ai-chat-close"),form=document.getElementById("rg-ai-chat-form"),input=document.getElementById("rg-ai-chat-input"),send=document.getElementById("rg-ai-chat-send"),messages=document.getElementById("rg-ai-chat-messages"),status=document.getElementById("rg-ai-chat-status"),mic=document.getElementById("rg-ai-chat-mic");
+  if(!panel||!launcher||!close||!form||!input||!send||!messages||!status||!mic)return;
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const getSpeechLanguage=()=>{const prefs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en-US']).map(x=>String(x).toLowerCase());const hi=prefs.find(x=>x.startsWith('hi'));if(hi)return 'hi-IN';const pt=prefs.find(x=>x.startsWith('pt'));if(pt)return 'pt-BR';const en=prefs.find(x=>x.startsWith('en'));return en?(en==='en-gb'?'en-GB':'en-US'):'en-US';};
+  let recognition=null,listening=false;
+  const stopListening=()=>{if(recognition&&listening){try{recognition.stop();}catch(e){}}listening=false;mic.classList.remove("listening");mic.textContent="🎙";mic.setAttribute("aria-label","Start voice input");};
+  if(!SpeechRecognition){mic.disabled=true;mic.title="Voice input is not supported in this browser";}else{mic.addEventListener("click",()=>{if(listening){stopListening();return;}try{recognition=new SpeechRecognition();recognition.lang=getSpeechLanguage();recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{listening=true;mic.classList.add("listening");mic.textContent="■";mic.setAttribute("aria-label","Stop voice input");status.textContent="Listening… Speak now.";};recognition.onresult=e=>{const spoken=e.results?.[0]?.[0]?.transcript||"";if(spoken){input.value=(input.value?input.value+" ":"")+spoken;input.focus();status.textContent="Speech added. Review it, then press Send.";}};recognition.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")status.textContent="Microphone permission denied. Allow microphone access in browser settings.";else if(e.error==="no-speech")status.textContent="No speech detected. Please try again.";else status.textContent="Voice input stopped. Please try again.";};recognition.onend=()=>{listening=false;mic.classList.remove("listening");mic.textContent="🎙";mic.setAttribute("aria-label","Start voice input");};recognition.start();}catch(e){stopListening();status.textContent="Could not start microphone. Check browser permission.";}});}
+  const synth=window.speechSynthesis;
+  let activeUtterance=null;
+  const detectLang=(text)=>{
+    if(/[\u0980-\u09FF]/.test(text))return "bn-IN";
+    if(/[\u0900-\u097F]/.test(text))return "hi-IN";
+    if(/[\u0600-\u06FF]/.test(text))return "ur";
+    if(/[\u0E00-\u0E7F]/.test(text))return "th";
+    if(/[\u3040-\u30FF\u4E00-\u9FFF]/.test(text))return "ja";
+    if(/[\uAC00-\uD7AF]/.test(text))return "ko";
+    if(/[\u0400-\u04FF]/.test(text))return "ru";
+    if(/[\u00C0-\u024F]/.test(text))return "pt";
+    return "en";
+  };
+  const chooseVoice=(lang)=>{
+    const voices=synth?.getVoices?.()||[];
+    const matches=voices.filter(v=>v.lang.toLowerCase().startsWith(lang.toLowerCase()));
+    return matches.find(v=>v.default)||matches[0]||voices.find(v=>v.default)||voices[0]||null;
+  };
+  const playVoice=(text,button)=>{
+    if(!synth){status.textContent="Voice playback is not supported in this browser.";return;}
+    synth.cancel();
+    const lang=detectLang(text),utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang=lang;activeUtterance=utterance;
+    const voice=chooseVoice(lang);if(voice)utterance.voice=voice;
+    button.textContent="⏸ Stop Voice";
+    utterance.onend=utterance.onerror=()=>{activeUtterance=null;button.textContent="▶ Play Voice";};
+    synth.speak(utterance);
+  };
+  const addActions=(node,text)=>{
+    const bar=document.createElement("div");bar.className="rg-ai-actions";
+    const voice=document.createElement("button");voice.type="button";voice.className="rg-ai-action";voice.textContent="▶ Play Voice";
+    voice.addEventListener("click",()=>{if(activeUtterance&&synth.speaking){synth.cancel();activeUtterance=null;voice.textContent="▶ Play Voice";}else playVoice(text,voice);});
+    const like=document.createElement("button");like.type="button";like.className="rg-ai-action";like.textContent="👍 Like";like.setAttribute("aria-pressed","false");
+    const dislike=document.createElement("button");dislike.type="button";dislike.className="rg-ai-action";dislike.textContent="👎 Dislike";dislike.setAttribute("aria-pressed","false");
+    const selectFeedback=(chosen,other)=>{chosen.setAttribute("aria-pressed","true");other.setAttribute("aria-pressed","false");};
+    like.addEventListener("click",()=>selectFeedback(like,dislike));dislike.addEventListener("click",()=>selectFeedback(dislike,like));
+    bar.append(voice,like,dislike);node.append(bar);
+  };
+  const addMessage=(text,kind="bot",actions=false)=>{const node=document.createElement("div");node.className="rg-ai-msg "+kind;node.textContent=String(text);messages.appendChild(node);if(actions&&kind==="bot")addActions(node,String(text));messages.scrollTop=messages.scrollHeight;return node;};
+  const setOpen=(open)=>{panel.classList.toggle("rg-open",open);launcher.hidden=open;launcher.setAttribute("aria-expanded",String(open));if(open)setTimeout(()=>input.focus(),50);};
+  launcher.addEventListener("click",()=>setOpen(true));close.addEventListener("click",()=>setOpen(false));
+  form.addEventListener("submit",async(event)=>{event.preventDefault();stopListening();const message=input.value.trim();if(!message||send.disabled)return;addMessage(message,"user");input.value="";send.disabled=true;input.disabled=true;status.textContent="Assistant is thinking…";const loading=addMessage("Thinking…","bot");try{const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});if(!response.ok)throw new Error("Request failed ("+response.status+").");const data=await response.json();loading.remove();if(!data||typeof data.reply!=="string")throw new Error("Unexpected response.");addMessage(data.reply,"bot",true);status.textContent="";}catch(error){loading.remove();addMessage("Sorry, I couldn't connect right now. Please try again in a moment.","error");status.textContent="";}finally{send.disabled=false;input.disabled=false;input.focus();}});
+  if(synth)synth.addEventListener?.("voiceschanged",()=>{});
+  window.addEventListener("pagehide",stopListening);
+})();
+</script>
+</body></html>
